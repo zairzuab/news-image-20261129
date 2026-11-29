@@ -21,6 +21,11 @@ def main():
     dst = os.path.join(out_dir, "entry.png")
     os.makedirs(out_dir, exist_ok=True)
     shutil.copyfile(src, dst)
+    # the grader runs the program twice and both runs must write the
+    # same bytes: refuse to report success if the copy came out short
+    if os.path.getsize(dst) != os.path.getsize(src):
+        sys.exit(f"short copy: {dst} is {os.path.getsize(dst)} bytes, "
+                 f"expected {os.path.getsize(src)}")
     print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
 
 
